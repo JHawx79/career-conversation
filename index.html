@@ -718,6 +718,8 @@
     <br><br>
     <strong>Personal views disclosure:</strong> Views expressed here are my own and do not represent Commerce Bank.
     <br><br>
+    <strong>Conversation data:</strong> Conversations with the AI assistant are held privately and retained for research and service improvement. To delete any conversation or ask questions about this data, use the <a href="#connect">Connect</a> section to reach me directly.
+    <br><br>
     © 2026 Josiah Partney
   </footer>
 
@@ -739,6 +741,26 @@
     let hasLoaded = false;
     let chatHistory = [];
     let loadedIdeas = [];
+    let conversationId = createConversationId();
+
+    function createConversationId() {
+      // One opaque, non-identifying UUID for this browser chat session.
+      // Stable for every turn until the page reloads or a new chat begins.
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      // Non-identifying random fallback (UUID v4 shape) for older browsers.
+      const bytes = new Uint8Array(16);
+      if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      bytes[6] = (bytes[6] & 0x0f) | 0x40; // version 4
+      bytes[8] = (bytes[8] & 0x3f) | 0x80; // variant 10
+      const hex = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+      return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+    }
     let lastSelectedIdeaContext = null;
     const usedContextCache = new Map();
     const isChatDebugMode = new URLSearchParams(window.location.search).has('tmp')
@@ -922,7 +944,7 @@
       const start = await fetch(GRADIO_CHAT_API, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ data: [payloadMessage, chatHistory] })
+        body: JSON.stringify({ data: [payloadMessage, chatHistory, conversationId] })
       });
       if (!start.ok) throw new Error('Chat backend did not accept the message.');
       const { event_id: eventId } = await start.json();
