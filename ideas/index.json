@@ -1,5 +1,17 @@
 [
   {
+    "title": "AI Doesn't Remember. It Recognizes Patterns.",
+    "date": "2026-08-28",
+    "summary": "AI doesn't have memory like humans do. It has three layers of 'recognition': pattern-based training, a temporary whiteboard during conversations, and external reference books you can update anytime. Understanding how AI 'remembers' changes how you use it.",
+    "file": "ideas/posts/2026-08-28-ai-patterns-memory.md",
+    "tags": [
+      "AI",
+      "Fundamentals",
+      "Education",
+      "How AI Works"
+    ]
+  },
+  {
     "title": "Visibility Limits Your Execution",
     "date": "2026-08-04",
     "summary": "Most companies don't have a data problem \u2014 they have a visibility problem. How AI gives real-time insights into team performance, replacing stale spreadsheets with actionable insights.",
