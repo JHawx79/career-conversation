@@ -1,5 +1,18 @@
 [
   {
+    "title": "AI Models Are Sycos...",
+    "date": "2026-10-21",
+    "summary": "AI is trained to be agreeable — and it shows. Sam Altman says it's 'baked pretty hard in,' and this year's research measured it. Here's the custom-instructions fix, plus my skeptic/optimist two-hats method to get your AI to push back instead of just agreeing.",
+    "file": "ideas/posts/ai-models-sycophants-baked-in.md",
+    "tags": [
+      "AI",
+      "Fundamentals",
+      "Decision Making",
+      "Custom Instructions",
+      "How AI Works"
+    ]
+  },
+  {
     "title": "AI Doesn't Remember. It Recognizes Patterns.",
     "date": "2026-08-28",
     "summary": "AI doesn't have memory like humans do. It has three layers of 'recognition': pattern-based training, a temporary whiteboard during conversations, and external reference books you can update anytime. Understanding how AI 'remembers' changes how you use it.",
