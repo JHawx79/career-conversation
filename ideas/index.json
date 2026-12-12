@@ -1,5 +1,19 @@
 [
   {
+    "title": "Building Software Is Fun Again",
+    "date": "2026-12-11",
+    "summary": "Software development has started to feel genuinely fun again — frontier models build the infrastructure, local models operate freely inside it, and the only real limit now is what you're curious enough to try.",
+    "file": "ideas/posts/building-software-is-fun-again.md",
+    "tags": [
+      "AI",
+      "Building",
+      "Local AI",
+      "Open Source",
+      "Personal Journey",
+      "Agentic AI"
+    ]
+  },
+  {
     "title": "AI Models Are Sycos...",
     "date": "2026-10-21",
     "summary": "AI is trained to be agreeable — and it shows. Sam Altman says it's 'baked pretty hard in,' and this year's research measured it. Here's the custom-instructions fix, plus my skeptic/optimist two-hats method to get your AI to push back instead of just agreeing.",
